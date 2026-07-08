@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Bricolage Grotesque — Display headings ─── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Outfit — Body / UI ─── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Geist Mono — Stats / numbers ─── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Gully Cricket Dark Theme ── */
+    /* Background: Deep pitch-black navy */
+    --background: 0.1 0.015 250;
+    --foreground: 0.97 0.005 200;
+
+    /* Card: Slightly elevated surface */
+    --card: 0.14 0.02 250;
+    --card-foreground: 0.97 0.005 200;
+
+    /* Popover */
+    --popover: 0.16 0.022 248;
+    --popover-foreground: 0.97 0.005 200;
+
+    /* Primary: Neon green — the signature cricket accent */
+    --primary: 0.82 0.22 145;
+    --primary-foreground: 0.08 0.01 250;
+
+    /* Secondary: Electric blue */
+    --secondary: 0.18 0.025 248;
+    --secondary-foreground: 0.85 0.08 200;
+
+    /* Muted */
+    --muted: 0.17 0.02 248;
+    --muted-foreground: 0.52 0.04 240;
+
+    /* Accent: Bright gold (4s/6s) */
+    --accent: 0.22 0.03 248;
+    --accent-foreground: 0.95 0.005 200;
+
+    /* Destructive: Hot red wicket */
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0.005 200;
+
+    /* Border/Input */
+    --border: 0.28 0.03 248;
+    --input: 0.22 0.025 248;
+    --ring: 0.82 0.22 145;
+
+    /* Charts */
+    --chart-1: 0.82 0.22 145;
+    --chart-2: 0.72 0.18 200;
+    --chart-3: 0.85 0.18 80;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.68 0.15 280;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.018 250;
+    --sidebar-foreground: 0.97 0.005 200;
+    --sidebar-primary: 0.82 0.22 145;
+    --sidebar-primary-foreground: 0.08 0.01 250;
+    --sidebar-accent: 0.18 0.025 248;
+    --sidebar-accent-foreground: 0.97 0.005 200;
+    --sidebar-border: 0.28 0.03 248;
+    --sidebar-ring: 0.82 0.22 145;
+
+    /* Custom cricket tokens */
+    --neon-green: 0.82 0.22 145;
+    --electric-blue: 0.72 0.2 210;
+    --cricket-gold: 0.82 0.18 80;
+    --wicket-red: 0.62 0.22 25;
+    --wide-purple: 0.62 0.18 280;
+    --noball-orange: 0.72 0.2 50;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── Score display numbers ─── */
+  .font-score {
+    font-family: "Geist Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* ─── Headings ─── */
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* ─── Neon glow utilities ─── */
+@layer utilities {
+  .glow-green {
+    text-shadow: 0 0 20px oklch(var(--neon-green) / 0.8), 0 0 40px oklch(var(--neon-green) / 0.4);
+  }
+  .glow-blue {
+    text-shadow: 0 0 20px oklch(var(--electric-blue) / 0.8), 0 0 40px oklch(var(--electric-blue) / 0.4);
+  }
+  .glow-gold {
+    text-shadow: 0 0 20px oklch(var(--cricket-gold) / 0.8), 0 0 40px oklch(var(--cricket-gold) / 0.4);
+  }
+  .glow-red {
+    text-shadow: 0 0 20px oklch(var(--wicket-red) / 0.8), 0 0 40px oklch(var(--wicket-red) / 0.4);
+  }
+  .box-glow-green {
+    box-shadow: 0 0 16px oklch(var(--neon-green) / 0.35), 0 0 32px oklch(var(--neon-green) / 0.15);
+  }
+  .box-glow-red {
+    box-shadow: 0 0 16px oklch(var(--wicket-red) / 0.5), 0 0 32px oklch(var(--wicket-red) / 0.2);
+  }
+  .box-glow-gold {
+    box-shadow: 0 0 16px oklch(var(--cricket-gold) / 0.5), 0 0 32px oklch(var(--cricket-gold) / 0.2);
+  }
+  .box-glow-blue {
+    box-shadow: 0 0 16px oklch(var(--electric-blue) / 0.4), 0 0 32px oklch(var(--electric-blue) / 0.15);
+  }
+
+  /* Score flash animation */
+  .score-flash {
+    animation: scoreFlash 0.4s ease-out;
+  }
+
+  /* Ball event animations */
+  .ball-pulse {
+    animation: ballPulse 0.3s ease-out;
+  }
+
+  /* Live indicator pulse */
+  .live-pulse {
+    animation: livePulse 2s ease-in-out infinite;
+  }
+
+  /* Shimmer for loading */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--card)) 25%,
+      oklch(var(--muted)) 50%,
+      oklch(var(--card)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* ─── Keyframes ─── */
+@keyframes scoreFlash {
+  0% { opacity: 1; transform: scale(1); }
+  30% { opacity: 0.6; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ballPulse {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px oklch(var(--wicket-red) / 0.8); }
+  50% { opacity: 0.5; box-shadow: 0 0 12px oklch(var(--wicket-red) / 0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+/* ─── Accordion ─── */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* ─── Cricket score board background mesh ─── */
+.pitch-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.18 0.08 145 / 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.16 0.06 210 / 0.2) 0%, transparent 50%),
+    oklch(var(--background));
+}
+
+/* ─── Pitch texture overlay ─── */
+.pitch-texture {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      oklch(1 0 0 / 0.015) 40px,
+      oklch(1 0 0 / 0.015) 41px
+    );
+}
+
+/* ─── Mobile scoring buttons — ensure large touch targets ─── */
+.score-btn {
+  min-height: 56px;
+  min-width: 56px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ─── Ball indicator pills ─── */
+.ball-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: "Geist Mono", monospace;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Coin flip animation ─── */
+@keyframes coinFlip {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(1800deg); }
+}
+.coin-flip {
+  animation: coinFlip 1.5s ease-in-out forwards;
+  display: inline-block;
+}
+
+/* ─── Theme: Neon Mode ─── */
+[data-theme="neon"] {
+  --background: 0.06 0.02 260;
+  --foreground: 0.97 0.005 200;
+  --card: 0.1 0.025 258;
+  --card-foreground: 0.97 0.005 200;
+  --popover: 0.1 0.025 258;
+  --popover-foreground: 0.97 0.005 200;
+  --primary: 0.9 0.3 145;
+  --primary-foreground: 0.06 0.01 260;
+  --secondary: 0.12 0.03 258;
+  --secondary-foreground: 0.85 0.08 200;
+  --muted: 0.13 0.025 258;
+  --muted-foreground: 0.55 0.04 240;
+  --accent: 0.14 0.03 258;
+  --accent-foreground: 0.95 0.005 200;
+  --destructive: 0.65 0.26 25;
+  --destructive-foreground: 0.97 0.005 200;
+  --border: 0.22 0.04 258;
+  --input: 0.18 0.03 258;
+  --ring: 0.9 0.3 145;
+  --neon-green: 0.92 0.32 145;
+  --electric-blue: 0.78 0.22 210;
+  --cricket-gold: 0.88 0.2 80;
+  --wicket-red: 0.68 0.26 25;
+}
+
+/* ─── Theme: Light Mode ─── */
+[data-theme="light"] {
+  --background: 0.98 0.005 200;
+  --foreground: 0.15 0.02 250;
+  --card: 0.96 0.008 200;
+  --card-foreground: 0.15 0.02 250;
+  --popover: 0.97 0.007 200;
+  --popover-foreground: 0.15 0.02 250;
+  --primary: 0.45 0.22 145;
+  --primary-foreground: 0.98 0.005 200;
+  --secondary: 0.9 0.01 200;
+  --secondary-foreground: 0.25 0.02 250;
+  --muted: 0.93 0.008 200;
+  --muted-foreground: 0.48 0.025 250;
+  --accent: 0.92 0.01 200;
+  --accent-foreground: 0.2 0.02 250;
+  --destructive: 0.52 0.22 25;
+  --destructive-foreground: 0.98 0.005 200;
+  --border: 0.85 0.01 200;
+  --input: 0.91 0.008 200;
+  --ring: 0.45 0.22 145;
+  --neon-green: 0.45 0.22 145;
+  --electric-blue: 0.42 0.18 210;
+  --cricket-gold: 0.55 0.18 80;
+  --wicket-red: 0.52 0.22 25;
+  --wide-purple: 0.42 0.18 280;
+  --noball-orange: 0.52 0.2 50;
+}
+
+[data-theme="light"] html {
+  color-scheme: light;
+}
+
+[data-theme="light"] .pitch-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.55 0.12 145 / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.5 0.1 210 / 0.06) 0%, transparent 50%),
+    oklch(var(--background));
+}
+
+/* ─── Print styles ─── */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: white !important;
+    color: #111 !important;
+    font-family: "Outfit", Arial, sans-serif !important;
+    font-size: 12pt !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav,
+  .score-btn,
+  [data-ocid="scoring.back.button"],
+  [data-ocid="scoring.share.button"],
+  [data-ocid="scoring.qr.button"],
+  [data-ocid="scoring.edit_ball.button"] {
+    display: none !important;
+  }
+
+  .print-scorecard {
+    display: block !important;
+  }
+
+  /* Reset backgrounds for print */
+  .pitch-bg,
+  .pitch-texture,
+  .bg-card,
+  .bg-muted\/30,
+  .bg-muted\/20,
+  [class*="bg-"] {
+    background: white !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure tables render with borders */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 1px solid #ccc !important;
+    padding: 4px 8px !important;
+    color: #111 !important;
+  }
+
+  th {
+    background: #f5f5f5 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Keep important colors */
+  .text-neon-green,
+  .glow-green {
+    color: #16a34a !important;
+  }
+
+  .text-cricket-gold,
+  .glow-gold {
+    color: #b45309 !important;
+  }
+
+  .text-wicket-red,
+  .glow-red {
+    color: #dc2626 !important;
+  }
+
+  .text-electric-blue,
+  .glow-blue {
+    color: #2563eb !important;
+  }
+
+  /* Reset glow/shadow effects */
+  .box-glow-green,
+  .box-glow-red,
+  .box-glow-gold,
+  .box-glow-blue {
+    box-shadow: none !important;
+  }
+
+  /* Typography */
+  .font-score,
+  .font-mono {
+    font-family: "Geist Mono", monospace !important;
+  }
+
+  .font-display,
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", Arial, sans-serif !important;
+  }
+
+  /* Borders become visible */
+  .border,
+  [class*="border-"] {
+    border-color: #ddd !important;
+  }
+
+  /* Page break hints */
+  .animate-fade-in,
+  .animate-slide-up {
+    animation: none !important;
+  }
+}
+
+/* ─── Scrollbar styling ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--muted-foreground) / 0.5);
+}
